@@ -1,0 +1,35 @@
+<h1>Code Toaster</h1>
+
+<div class="source-code-container">
+  <h3>Source Code</h3>
+  <ol>
+  <% code.each_line.with_index do |line, i| %>
+    <li><%= i %> : <%= line %></li>
+  <% end %>
+  </ol>
+</div>
+
+<div class="review-container">
+    <h3>Reviews</h3>
+    <ul>
+    <% if !output.nil? %>
+        <% output.each_with_index do |o, i| %>
+        <li>
+          <p>Review number <%= i + 1 %></p>
+          <div>
+            Line number : <%= o['line']  %>
+          </div>
+          <div>
+            Severity: <%= o['severity'] %>
+          </div>
+          <div>
+            Issue: <%= o['issue'] %>
+          </div>
+          <div>
+            Suggestion: <%= o['suggestion'] %>
+          </div>
+        </li>
+      <% end  %>
+    <% end %>
+    </ul>
+</div>
