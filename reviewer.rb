@@ -1,6 +1,8 @@
 require "uri"
 require "net/http"
 require "json"
+require "erb"
+require "cgi"
 
 api =  ENV["GEMINI_KEY"]
 model = "gemini-3.5-flash-lite"
@@ -75,5 +77,13 @@ end
 data = JSON.parse(response.body)
 
 puts data
+feedback = data.dig("candidates", 0, "content", "parts", 0, "text")
 
-puts data.dig("candidates", 0, "content", "parts", 0, "text")
+output = JSON.parse(feedback)
+
+p output[0]['line']
+
+template = ERB.new(File.read("results.html.erb"))
+html = template.result(binding)
+
+File.write("review.html", html)
