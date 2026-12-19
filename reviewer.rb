@@ -15,11 +15,15 @@ endpoint = URI("https://generativelanguage.googleapis.com/v1beta/models/#{model}
 code = File.read("main.c")
 numbered = code.each_line.with_index(1).map { |line, n| "#{n}: #{line}" }.join
 
+request = RequestBody.new
+request.set_source_code(numbered)
+body = request.body
+
 
 http = Net::HTTP.new(endpoint.host, endpoint.port)
 http.use_ssl= true
 
-response = Net::HTTP.post(endpoint, BODY.to_json, {"Content-Type" => "application/json", "x-goog-api-key" => api})
+response = Net::HTTP.post(endpoint, body.to_json, {"Content-Type" => "application/json", "x-goog-api-key" => api})
 
 unless response.is_a?(Net::HTTPSuccess)
   puts "request failed"
